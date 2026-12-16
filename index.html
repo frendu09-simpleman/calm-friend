@@ -40,13 +40,13 @@
 <body class="flex justify-center">
   <div class="app-shell w-full max-w-[440px] shadow-xl flex flex-col relative">
 
-    <!-- 상단 헤더 -->
+    <!-- 상단 헤더 (제목 클릭 시 홈, 배지 클릭 시 내 카드 이동) -->
     <header id="app-header" class="hidden sticky top-0 z-20 bg-[#FAF8F4]/95 backdrop-blur border-b border-[#EAE4DA] px-5 py-4 flex items-center justify-between">
-      <div>
+      <button id="btn-header-home" type="button" class="text-left focus:outline-none">
         <h1 class="font-serif-kr text-lg font-semibold text-[#2F3431]">잔잔한 벗</h1>
         <p class="text-[11px] text-[#7A807C]">조용히 결이 맞는 한 사람</p>
-      </div>
-      <span id="header-user-badge" class="text-xs px-2.5 py-1 rounded-full sage-light sage-text font-medium"></span>
+      </button>
+      <button id="header-user-badge" type="button" class="text-xs px-2.5 py-1 rounded-full sage-light sage-text font-medium hover:opacity-85 transition"></button>
     </header>
 
     <!-- 알림 토스트 -->
@@ -109,11 +109,110 @@
       </div>
     </main>
 
-    <!-- 2. 메인 앱 영역 -->
+    <!-- 2. 메인 앱 영역 (홈 / 벗 찾기 / 쪽지함 / 내 카드) -->
     <main id="screen-main" class="hidden flex-1 pb-24 overflow-y-auto">
 
+      <!-- 탭 0: 홈 -->
+      <section id="tab-home" class="p-5 space-y-4">
+        <!-- 환영 및 현황 카드 -->
+        <div class="paper-card rounded-2xl p-5 space-y-4">
+          <div class="space-y-1.5">
+            <span class="inline-block text-[11px] px-2.5 py-0.5 rounded-full sage-light sage-text font-medium">내향인을 위한 느린 공간</span>
+            <h2 id="home-greeting" class="font-serif-kr text-xl font-semibold text-[#2F3431]">🌿 안녕하세요</h2>
+            <p class="text-xs text-[#616864] leading-relaxed">
+              서두르지 않아도 괜찮습니다. 오늘 마음에 닿는 분이 있는지 천천히 둘러보세요.
+            </p>
+          </div>
+
+          <!-- 프로필 미작성 안내 -->
+          <button id="home-profile-alert" type="button" class="hidden w-full text-left bg-[#F5F2EC] border border-[#DFD9CE] rounded-xl p-3 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-[#2F3431]">🪪 아직 내 소개 카드가 비어 있어요</p>
+              <p class="text-[11px] text-[#6E7470] mt-0.5">소개 카드를 작성하면 첫 인사를 건넬 수 있습니다.</p>
+            </div>
+            <span class="text-xs text-[#6E7470]">작성 ›</span>
+          </button>
+
+          <!-- 새 인사 도착 알림 -->
+          <button id="home-pending-alert" type="button" class="hidden w-full text-left bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-amber-900">💌 새로운 첫 인사가 도착했어요</p>
+              <p id="home-pending-text" class="text-[11px] text-amber-800 mt-0.5"></p>
+            </div>
+            <span class="text-xs text-amber-800 font-medium">확인 ›</span>
+          </button>
+
+          <!-- 내 활동 요약 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#FAF8F4] border border-[#EFEBE4] rounded-xl p-3 text-center">
+              <p class="text-[11px] text-[#7A807C]">도착한 새 인사</p>
+              <p id="home-incoming-count" class="text-base font-semibold text-[#2F3431] mt-0.5">0건</p>
+            </div>
+            <div class="bg-[#FAF8F4] border border-[#EFEBE4] rounded-xl p-3 text-center">
+              <p class="text-[11px] text-[#7A807C]">연결된 벗</p>
+              <p id="home-accepted-count" class="text-base font-semibold sage-text mt-0.5">0명</p>
+            </div>
+          </div>
+
+          <!-- 바로가기 버튼 -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btn-home-explore" type="button" class="sage-bg text-white text-xs font-medium py-3 rounded-xl transition">
+              🧭 오늘의 추천 벗 보기
+            </button>
+            <button id="btn-home-letters" type="button" class="border border-[#5A7665] sage-text text-xs font-medium py-3 rounded-xl hover:bg-[#EBF0EC] transition">
+              ✉️ 느린 쪽지함 열기
+            </button>
+          </div>
+        </div>
+
+        <!-- 잔잔한 벗 이용 안내 -->
+        <div class="paper-card rounded-2xl p-5 space-y-3.5">
+          <div>
+            <h3 class="font-serif-kr text-sm font-semibold text-[#2F3431]">잔잔한 벗 이용 안내</h3>
+            <p class="text-[11px] text-[#7A807C] mt-0.5">서로가 편안한 거리를 지키기 위한 작은 약속입니다.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-start gap-3 bg-[#FAF8F4] p-3 rounded-xl">
+              <span class="text-base">📖</span>
+              <div>
+                <p class="text-xs font-semibold text-[#2F3431]">1. 생각과 속도로 만납니다</p>
+                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">사진 대신 관심사, 연락 주기, 원하는 관계 방향을 보고 결이 비슷한 분을 찾습니다.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-[#FAF8F4] p-3 rounded-xl">
+              <span class="text-base">🌙</span>
+              <div>
+                <p class="text-xs font-semibold text-[#2F3431]">2. 하루 최대 3명, 자정마다 갱신</p>
+                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">수많은 프로필을 넘기는 피로감 없이 하루에 최대 3명의 카드만 차분히 소개합니다.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-[#FAF8F4] p-3 rounded-xl">
+              <span class="text-base">🛡️</span>
+              <div>
+                <p class="text-xs font-semibold text-[#2F3431]">3. 첫 인사 수락제와 안심 차단</p>
+                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">상대방이 '인사 받기'를 눌러야 대화가 이어지며, 불편할 때는 알림 없이 즉시 차단·신고할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-[#FAF8F4] p-3 rounded-xl">
+              <span class="text-base">✉️</span>
+              <div>
+                <p class="text-xs font-semibold text-[#2F3431]">4. 읽음 표시 없는 느린 쪽지</p>
+                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">온라인 상태나 읽음 표시가 남지 않으니 에너지가 여유로울 때 편하게 답장해 주세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 하단 보조 링크 -->
+        <div class="flex items-center justify-between px-2 text-[11px] text-[#7A807C]">
+          <button id="btn-home-profile" type="button" class="hover:text-[#4E6858] underline underline-offset-4">내 소개 카드 수정</button>
+          <button id="btn-home-inquiry" type="button" class="hover:text-[#4E6858] underline underline-offset-4">개발자에게 의견 보내기</button>
+        </div>
+      </section>
+
       <!-- 탭 1: 벗 찾기 -->
-      <section id="tab-explore" class="p-5 space-y-4">
+      <section id="tab-explore" class="hidden p-5 space-y-4">
         <div class="paper-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-semibold text-[#2F3431]">오늘의 추천 벗</h2>
@@ -279,17 +378,23 @@
       </section>
     </main>
 
-    <!-- 하단 탭 내비게이션 -->
-    <nav id="app-nav" class="hidden fixed bottom-0 w-full max-w-[440px] bg-white/95 backdrop-blur border-t border-[#EAE4DA] grid grid-cols-3 py-2.5 z-20">
-      <button data-tab="explore" class="nav-btn flex flex-col items-center gap-1 text-xs font-medium sage-text">
-        <span class="text-base">🧭</span><span>벗 찾기</span>
+    <!-- 하단 4개 탭 내비게이션 -->
+    <nav id="app-nav" class="hidden fixed bottom-0 w-full max-w-[440px] bg-white/95 backdrop-blur border-t border-[#EAE4DA] grid grid-cols-4 py-2.5 z-20">
+      <button data-tab="home" class="nav-btn flex flex-col items-center gap-1 text-[11px] font-medium sage-text">
+        <span class="text-base leading-none">🏠</span><span>홈</span>
       </button>
-      <button data-tab="letters" class="nav-btn relative flex flex-col items-center gap-1 text-xs font-medium text-[#8A8F8B]">
-        <span class="text-base">✉️</span><span>쪽지함</span>
-        <span id="pending-dot" class="hidden absolute top-0.5 right-9 w-2 h-2 rounded-full bg-amber-600"></span>
+      <button data-tab="explore" class="nav-btn flex flex-col items-center gap-1 text-[11px] font-medium text-[#8A8F8B]">
+        <span class="text-base leading-none">🧭</span><span>벗 찾기</span>
       </button>
-      <button data-tab="profile" class="nav-btn flex flex-col items-center gap-1 text-xs font-medium text-[#8A8F8B]">
-        <span class="text-base">🪪</span><span>내 카드</span>
+      <button data-tab="letters" class="nav-btn flex flex-col items-center gap-1 text-[11px] font-medium text-[#8A8F8B]">
+        <span class="relative text-base leading-none">
+          ✉️
+          <span id="pending-dot" class="hidden absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-amber-600"></span>
+        </span>
+        <span>쪽지함</span>
+      </button>
+      <button data-tab="profile" class="nav-btn flex flex-col items-center gap-1 text-[11px] font-medium text-[#8A8F8B]">
+        <span class="text-base leading-none">🪪</span><span>내 카드</span>
       </button>
     </nav>
 
@@ -488,8 +593,36 @@
       return new Set(myProfile?.blockedUids || []);
     }
 
+    function renderHome() {
+      const nick = myProfile?.nickname ? `${myProfile.nickname}님` : "반가워요";
+      const avatar = myProfile?.avatar || "🌿";
+      $("home-greeting").textContent = `${avatar} 안녕하세요, ${nick}`;
+      $("home-profile-alert").classList.toggle("hidden", Boolean(myProfile));
+
+      const blocked = getBlockedSet();
+      let incomingCount = 0;
+      let acceptedCount = 0;
+
+      Object.entries(connectionsByPartner).forEach(([pUid, c]) => {
+        if (blocked.has(pUid)) return;
+        if (c.status === "pending" && c.receiverUid === currentUser?.uid) incomingCount++;
+        if (c.status === "accepted") acceptedCount++;
+      });
+
+      $("home-incoming-count").textContent = `${incomingCount}건`;
+      $("home-accepted-count").textContent = `${acceptedCount}명`;
+
+      const alertEl = $("home-pending-alert");
+      if (incomingCount > 0) {
+        $("home-pending-text").textContent = `확인을 기다리는 첫 인사가 ${incomingCount}건 있습니다.`;
+        alertEl.classList.remove("hidden");
+      } else {
+        alertEl.classList.add("hidden");
+      }
+    }
+
     function switchTab(tabName) {
-      ["explore", "letters", "profile"].forEach((t) => {
+      ["home", "explore", "letters", "profile"].forEach((t) => {
         $("tab-" + t).classList.toggle("hidden", t !== tabName);
       });
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -497,6 +630,11 @@
         btn.classList.toggle("sage-text", isActive);
         btn.classList.toggle("text-[#8A8F8B]", !isActive);
       });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (tabName === "home") {
+        renderHome();
+        loadConnections().then(renderHome);
+      }
       if (tabName === "explore") loadExploreData();
       if (tabName === "letters") loadLetters();
       if (tabName === "profile") renderBlockedList();
@@ -542,12 +680,22 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    // 헤더 및 홈 화면 바로가기 버튼 이벤트
+    $("btn-header-home").addEventListener("click", () => switchTab("home"));
+    $("header-user-badge").addEventListener("click", () => switchTab("profile"));
+    $("home-profile-alert").addEventListener("click", () => switchTab("profile"));
+    $("home-pending-alert").addEventListener("click", () => switchTab("letters"));
+    $("btn-home-explore").addEventListener("click", () => switchTab("explore"));
+    $("btn-home-letters").addEventListener("click", () => switchTab("letters"));
+    $("btn-home-profile").addEventListener("click", () => switchTab("profile"));
+    $("btn-home-inquiry").addEventListener("click", openInquiryModal);
+
     // 로그인 화면의 개발자 문의 링크
     $("btn-login-inquiry").addEventListener("click", () => {
       if (DEVELOPER_EMAIL) {
         window.location.href = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent("[잔잔한 벗] 문의 및 의견")}`;
       } else {
-        showToast("구글 로그인 후 '내 카드 > 개발자 문의'에서 편하게 의견을 남기실 수 있어요.");
+        showToast("구글 로그인 후 '홈' 또는 '내 카드'의 개발자 문의에서 편하게 의견을 남기실 수 있어요.");
       }
     });
 
@@ -594,7 +742,7 @@
         fillProfileForm(myProfile);
         $("header-user-badge").textContent = `${myProfile.avatar || "🌿"} ${myProfile.nickname}`;
         await loadConnections();
-        switchTab("explore");
+        switchTab("home");
       } else {
         myProfile = null;
         fillProfileForm({
@@ -658,7 +806,7 @@
         myProfile = data;
         $("header-user-badge").textContent = `${data.avatar} ${data.nickname}`;
         showToast("소개 카드가 저장되었습니다.");
-        switchTab("explore");
+        switchTab("home");
       } catch (err) {
         showToast("저장 실패: " + err.code);
       }
