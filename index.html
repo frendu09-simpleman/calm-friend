@@ -2,8 +2,15 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>잔잔한 벗 - 내향인을 위한 느린 친구 찾기</title>
+  <meta name="theme-color" content="#5A7665" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="잔잔한 벗" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap');
@@ -11,6 +18,7 @@
       font-family: 'Noto Sans KR', sans-serif;
       background-color: #F3EFE9;
       color: #2F3431;
+      -webkit-tap-highlight-color: transparent;
     }
     .font-serif-kr {
       font-family: 'Noto Serif KR', serif;
@@ -42,11 +50,11 @@
     </header>
 
     <!-- 알림 토스트 -->
-    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#2F3431] text-white text-xs px-4 py-2.5 rounded-full shadow-lg transition-opacity"></div>
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#2F3431] text-white text-xs px-4 py-2.5 rounded-full shadow-lg text-center max-w-[90%]"></div>
 
     <!-- 1. 로그인 화면 -->
     <main id="screen-login" class="flex-1 flex flex-col justify-between p-7">
-      <div class="mt-14">
+      <div class="mt-12">
         <div class="w-12 h-12 rounded-2xl sage-light flex items-center justify-center text-2xl mb-6">🌿</div>
         <h1 class="font-serif-kr text-3xl font-semibold text-[#2F3431] leading-snug mb-3">
           잔잔한 벗
@@ -62,20 +70,27 @@
             <span class="text-lg">📖</span>
             <div>
               <p class="text-xs font-semibold text-[#2F3431]">외모 대신 생각과 일상으로</p>
-              <p class="text-xs text-[#7A807C] mt-0.5">사진 등록 없이 관심사와 소개글로 마음을 나눕니다.</p>
+              <p class="text-xs text-[#7A807C] mt-0.5">사진 등록 없이 관심사·연락 주기·소개글로 만납니다.</p>
+            </div>
+          </div>
+          <div class="paper-card rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-lg">🛡️</span>
+            <div>
+              <p class="text-xs font-semibold text-[#2F3431]">첫 인사 수락제와 안심 차단</p>
+              <p class="text-xs text-[#7A807C] mt-0.5">서로 인사를 수락해야 대화가 이어지며 언제든 차단할 수 있어요.</p>
             </div>
           </div>
           <div class="paper-card rounded-2xl p-4 flex items-start gap-3">
             <span class="text-lg">✉️</span>
             <div>
-              <p class="text-xs font-semibold text-[#2F3431]">읽음 표시 없는 느린 쪽지</p>
+              <p class="text-xs font-semibold text-[#2F3431]">하루 3명, 읽음 표시 없는 느린 쪽지</p>
               <p class="text-xs text-[#7A807C] mt-0.5">접속 여부나 '1' 표시 없이 편할 때 답장하세요.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="pb-6">
+      <div class="pb-6 pt-6">
         <button id="btn-google-login" class="w-full sage-bg text-white font-medium text-sm py-3.5 rounded-2xl shadow-sm transition flex items-center justify-center gap-2.5">
           <svg class="w-4 h-4 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
@@ -89,15 +104,15 @@
       </div>
     </main>
 
-    <!-- 2. 메인 앱 영역 (탐색 / 쪽지함 / 내 카드) -->
+    <!-- 2. 메인 앱 영역 -->
     <main id="screen-main" class="hidden flex-1 pb-24 overflow-y-auto">
 
-      <!-- 탭 1: 친구 찾기 -->
+      <!-- 탭 1: 벗 찾기 -->
       <section id="tab-explore" class="p-5 space-y-4">
         <div class="paper-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-[#2F3431]">결이 맞는 벗 찾기</h2>
-            <span class="text-[11px] text-[#7A807C]">하루 3명씩 차분하게</span>
+            <h2 class="text-sm font-semibold text-[#2F3431]">오늘의 추천 벗</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full sage-light sage-text">하루 최대 3명 · 자정 갱신</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="filter-region" type="text" placeholder="지역 검색 (예: 울산, 서울)" class="text-xs px-3 py-2 rounded-xl border border-[#E5DFD5] bg-[#FAF8F4] focus:outline-none focus:border-[#5A7665]" />
@@ -110,16 +125,15 @@
               <option value="60대 이상">60대 이상</option>
             </select>
           </div>
+          <select id="filter-meeting" class="w-full text-xs px-3 py-2 rounded-xl border border-[#E5DFD5] bg-[#FAF8F4] focus:outline-none focus:border-[#5A7665]">
+            <option value="">모든 관계 방향 보기</option>
+            <option value="온라인 쪽지만 나누고 싶어요">온라인 쪽지만 나누고 싶어요</option>
+            <option value="천천히 알아가며 정할게요">천천히 알아가며 정할게요</option>
+            <option value="친해지면 가벼운 산책·차 한 잔도 좋아요">친해지면 가벼운 산책·차 한 잔도 좋아요</option>
+          </select>
         </div>
 
         <div id="friends-list" class="space-y-3.5"></div>
-
-        <!-- 테스트용 가상 벗 등록 버튼 -->
-        <div class="pt-2 text-center">
-          <button id="btn-seed-friends" class="text-xs px-4 py-2.5 rounded-xl border border-dashed border-[#B7C4BC] text-[#4E6858] hover:bg-[#EBF0EC] transition">
-            🌱 테스트용 가상 벗 3명 등록하기
-          </button>
-        </div>
       </section>
 
       <!-- 탭 2: 느린 쪽지함 -->
@@ -127,11 +141,11 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-sm font-semibold text-[#2F3431]">느린 쪽지함</h2>
-            <p class="text-xs text-[#7A807C] mt-0.5">마음이 닿은 분과 편지처럼 대화해 보세요.</p>
+            <p class="text-xs text-[#7A807C] mt-0.5">인사를 수락한 분과 편지처럼 대화합니다.</p>
           </div>
           <button id="btn-refresh-letters" class="text-xs px-3 py-1.5 rounded-lg sage-light sage-text">새로고침</button>
         </div>
-        <div id="letters-list" class="space-y-3"></div>
+        <div id="letters-list" class="space-y-3.5"></div>
       </section>
 
       <!-- 탭 3: 내 소개 카드 -->
@@ -139,7 +153,7 @@
         <div class="paper-card rounded-2xl p-5 space-y-4">
           <div>
             <h2 class="font-serif-kr text-base font-semibold text-[#2F3431]">내 소개 카드</h2>
-            <p class="text-xs text-[#7A807C] mt-1">과장 없이 평소 나의 모습 그대로 적어주세요.</p>
+            <p class="text-xs text-[#7A807C] mt-1">과장 없이 평소 나의 모습과 편안한 속도를 적어주세요.</p>
           </div>
 
           <div>
@@ -186,6 +200,24 @@
           </div>
 
           <div>
+            <label class="block text-xs font-medium text-[#5A605C] mb-1">선호하는 연락 주기</label>
+            <select id="input-pace" class="w-full text-sm px-3 py-2.5 rounded-xl border border-[#E5DFD5] bg-[#FAF8F4] focus:outline-none focus:border-[#5A7665]">
+              <option value="하루에 한 번 정도">하루에 한 번 정도</option>
+              <option value="며칠에 한 번 편할 때">며칠에 한 번 편할 때</option>
+              <option value="일주일에 한두 번 천천히">일주일에 한두 번 천천히</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-[#5A605C] mb-1">원하는 관계 방향</label>
+            <select id="input-meeting" class="w-full text-sm px-3 py-2.5 rounded-xl border border-[#E5DFD5] bg-[#FAF8F4] focus:outline-none focus:border-[#5A7665]">
+              <option value="온라인 쪽지만 나누고 싶어요">온라인 쪽지만 나누고 싶어요</option>
+              <option value="천천히 알아가며 정할게요">천천히 알아가며 정할게요</option>
+              <option value="친해지면 가벼운 산책·차 한 잔도 좋아요">친해지면 가벼운 산책·차 한 잔도 좋아요</option>
+            </select>
+          </div>
+
+          <div>
             <label class="block text-xs font-medium text-[#5A605C] mb-2">관심사 (여러 개 선택 가능)</label>
             <div id="interest-picker" class="flex flex-wrap gap-1.5">
               <button type="button" data-tag="독서" class="tag-opt text-xs px-3 py-1.5 rounded-full border border-[#DFD9CE] text-[#5A605C]">#독서</button>
@@ -209,6 +241,17 @@
           </button>
         </div>
 
+        <!-- 차단 관리 -->
+        <div class="paper-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold text-[#2F3431]">차단한 사용자 관리</h3>
+            <span id="blocked-count" class="text-[11px] text-[#8A8F8B]">0명</span>
+          </div>
+          <div id="blocked-list" class="space-y-2 text-xs text-[#7A807C]">
+            차단한 사용자가 없습니다.
+          </div>
+        </div>
+
         <button id="btn-logout" class="w-full text-xs text-[#8A8F8B] py-2.5 hover:underline">
           로그아웃
         </button>
@@ -220,8 +263,9 @@
       <button data-tab="explore" class="nav-btn flex flex-col items-center gap-1 text-xs font-medium sage-text">
         <span class="text-base">🧭</span><span>벗 찾기</span>
       </button>
-      <button data-tab="letters" class="nav-btn flex flex-col items-center gap-1 text-xs font-medium text-[#8A8F8B]">
+      <button data-tab="letters" class="nav-btn relative flex flex-col items-center gap-1 text-xs font-medium text-[#8A8F8B]">
         <span class="text-base">✉️</span><span>쪽지함</span>
+        <span id="pending-dot" class="hidden absolute top-0.5 right-9 w-2 h-2 rounded-full bg-amber-600"></span>
       </button>
       <button data-tab="profile" class="nav-btn flex flex-col items-center gap-1 text-xs font-medium text-[#8A8F8B]">
         <span class="text-base">🪪</span><span>내 카드</span>
@@ -233,15 +277,52 @@
       <div class="bg-[#FAF8F4] w-full max-w-[390px] rounded-3xl p-5 shadow-2xl border border-[#EAE4DA] space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[11px] text-[#7A807C]">조용히 인사 건네기</p>
+            <p id="modal-letter-subtitle" class="text-[11px] text-[#7A807C]">조용히 첫 인사 건네기</p>
             <h3 id="modal-target-name" class="font-serif-kr text-base font-semibold text-[#2F3431]"></h3>
           </div>
           <button id="btn-close-modal" class="text-[#7A807C] hover:text-[#2F3431] text-xl leading-none px-2">&times;</button>
         </div>
+        <p id="modal-first-hint" class="hidden text-[11px] text-[#5A7665] bg-[#EBF0EC] px-3 py-2 rounded-xl leading-relaxed">
+          첫 인사를 보내면 상대방이 확인 후 '인사 받기'를 눌렀을 때 쪽지를 이어서 주고받을 수 있습니다.
+        </p>
         <textarea id="input-letter-body" rows="5" maxlength="500" placeholder="부담 없이 짧은 안부나 공통 관심사에 대한 이야기를 남겨보세요." class="w-full text-sm p-3.5 rounded-2xl border border-[#E5DFD5] bg-white focus:outline-none focus:border-[#5A7665] resize-none leading-relaxed"></textarea>
         <div class="flex justify-end gap-2">
           <button id="btn-cancel-modal" class="px-4 py-2.5 rounded-xl text-xs text-[#616864] bg-[#EFEBE4]">취소</button>
           <button id="btn-send-letter" class="px-5 py-2.5 rounded-xl text-xs font-medium text-white sage-bg">쪽지 보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 차단 / 신고 모달 -->
+    <div id="safety-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4">
+      <div class="bg-[#FAF8F4] w-full max-w-[390px] rounded-3xl p-5 shadow-2xl border border-[#EAE4DA] space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-[#7A807C]">안심 보호 기능</p>
+            <h3 id="safety-target-name" class="font-serif-kr text-base font-semibold text-[#2F3431]"></h3>
+          </div>
+          <button id="btn-close-safety" class="text-[#7A807C] hover:text-[#2F3431] text-xl leading-none px-2">&times;</button>
+        </div>
+        <p class="text-xs text-[#616864] leading-relaxed">
+          차단하면 상대방의 카드와 쪽지가 내 화면에서 즉시 숨겨지며, 상대방에게는 별도 알림이 가지 않습니다.
+        </p>
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-[#5A605C]">신고 사유 (신고 시 선택)</label>
+          <select id="safety-reason" class="w-full text-xs px-3 py-2.5 rounded-xl border border-[#E5DFD5] bg-white focus:outline-none focus:border-[#5A7665]">
+            <option value="불순한 목적·데이팅 유도">불순한 목적 · 데이팅 유도</option>
+            <option value="광고·스팸·홍보">광고 · 스팸 · 홍보</option>
+            <option value="불쾌하거나 무례한 언행">불쾌하거나 무례한 언행</option>
+            <option value="기타 부적절한 이용">기타 부적절한 이용</option>
+          </select>
+          <textarea id="safety-detail" rows="2" maxlength="200" placeholder="(선택) 관리자에게 남길 간단한 설명" class="w-full text-xs p-3 rounded-xl border border-[#E5DFD5] bg-white focus:outline-none focus:border-[#5A7665] resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="btn-only-block" class="py-2.5 rounded-xl text-xs font-medium text-[#454B47] bg-[#EAE4DA] hover:bg-[#DFD7CA] transition">
+            조용히 차단만 하기
+          </button>
+          <button id="btn-report-block" class="py-2.5 rounded-xl text-xs font-medium text-white bg-[#B85D53] hover:bg-[#9E4B42] transition">
+            신고하고 차단하기
+          </button>
         </div>
       </div>
     </div>
@@ -251,7 +332,11 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, addDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyD7Su7hUpDEO04C5D3K_eLKsyCjkkLc8jI",
@@ -270,9 +355,12 @@
     let currentUser = null;
     let myProfile = null;
     let allUsers = [];
+    let userMap = {};
+    let connectionsByPartner = {};
     let selectedAvatar = "🌿";
     let selectedTags = new Set();
     let activeTarget = null;
+    let safetyTarget = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -289,7 +377,31 @@
       const el = $("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2600);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function getConnId(uid1, uid2) {
+      return [uid1, uid2].sort().join("_");
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    // 하루 3명 추천을 위한 날짜 기반 고정 정렬 (새로고침해도 당일은 같은 3명 유지)
+    function dailyHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getBlockedSet() {
+      return new Set(myProfile?.blockedUids || []);
     }
 
     function switchTab(tabName) {
@@ -301,8 +413,9 @@
         btn.classList.toggle("sage-text", isActive);
         btn.classList.toggle("text-[#8A8F8B]", !isActive);
       });
-      if (tabName === "explore") loadFriends();
+      if (tabName === "explore") loadExploreData();
       if (tabName === "letters") loadLetters();
+      if (tabName === "profile") renderBlockedList();
     }
 
     function syncAvatarUI() {
@@ -325,7 +438,6 @@
       });
     }
 
-    // 아바타 & 태그 선택 이벤트
     document.querySelectorAll(".avatar-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedAvatar = btn.dataset.avatar;
@@ -363,13 +475,11 @@
       }
     });
 
-    // 로그아웃
     $("btn-logout").addEventListener("click", async () => {
       await signOut(auth);
       showToast("조용히 로그아웃되었습니다.");
     });
 
-    // 로그인 상태 감지
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (!user) {
@@ -390,10 +500,22 @@
         myProfile = snap.data();
         fillProfileForm(myProfile);
         $("header-user-badge").textContent = `${myProfile.avatar || "🌿"} ${myProfile.nickname}`;
+        await loadConnections();
         switchTab("explore");
       } else {
         myProfile = null;
-        fillProfileForm({ avatar: "🌿", nickname: "", gender: "남성", ageGroup: "50대", region: "", interests: [], bio: "" });
+        fillProfileForm({
+          avatar: "🌿",
+          nickname: "",
+          gender: "남성",
+          ageGroup: "50대",
+          region: "",
+          contactPace: "며칠에 한 번 편할 때",
+          meetingStyle: "천천히 알아가며 정할게요",
+          interests: [],
+          bio: "",
+          blockedUids: []
+        });
         $("header-user-badge").textContent = "카드 작성 필요";
         switchTab("profile");
         showToast("먼저 내 소개 카드를 간단히 작성해 주세요.");
@@ -407,6 +529,8 @@
       $("input-gender").value = p.gender || "남성";
       $("input-age").value = p.ageGroup || "50대";
       $("input-region").value = p.region || "";
+      $("input-pace").value = p.contactPace || "며칠에 한 번 편할 때";
+      $("input-meeting").value = p.meetingStyle || "천천히 알아가며 정할게요";
       $("input-bio").value = p.bio || "";
       syncAvatarUI();
       syncTagsUI();
@@ -429,8 +553,11 @@
         gender: $("input-gender").value,
         ageGroup: $("input-age").value,
         region,
+        contactPace: $("input-pace").value,
+        meetingStyle: $("input-meeting").value,
         interests: Array.from(selectedTags),
         bio,
+        blockedUids: myProfile?.blockedUids || [],
         updatedAtMs: Date.now()
       };
       try {
@@ -444,15 +571,44 @@
       }
     });
 
-    // 친구 목록 불러오기
-    async function loadFriends() {
-      const listEl = $("friends-list");
-      listEl.innerHTML = `<p class="text-xs text-center text-[#8A8F8B] py-8">결이 맞는 벗을 불러오는 중입니다...</p>`;
+    // 연결 상태(인사 수락/대기/거절) 불러오기
+    async function loadConnections() {
+      connectionsByPartner = {};
+      if (!currentUser) return;
       try {
+        const q = query(collection(db, "connections"), where("participants", "array-contains", currentUser.uid));
+        const snap = await getDocs(q);
+        let hasIncomingPending = false;
+        const blocked = getBlockedSet();
+
+        snap.forEach((d) => {
+          const c = { id: d.id, ...d.data() };
+          const partnerUid = c.participants.find((id) => id !== currentUser.uid);
+          if (partnerUid) {
+            connectionsByPartner[partnerUid] = c;
+            if (c.status === "pending" && c.receiverUid === currentUser.uid && !blocked.has(partnerUid)) {
+              hasIncomingPending = true;
+            }
+          }
+        });
+        $("pending-dot").classList.toggle("hidden", !hasIncomingPending);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // 벗 찾기 데이터 로드
+    async function loadExploreData() {
+      const listEl = $("friends-list");
+      listEl.innerHTML = `<p class="text-xs text-center text-[#8A8F8B] py-8">오늘의 추천 벗을 불러오는 중입니다...</p>`;
+      try {
+        await loadConnections();
         const snap = await getDocs(collection(db, "users"));
         allUsers = [];
+        userMap = {};
         snap.forEach((d) => {
           const item = d.data();
+          userMap[item.uid] = item;
           if (item.uid !== currentUser.uid) allUsers.push(item);
         });
         renderFriends();
@@ -465,115 +621,124 @@
       const listEl = $("friends-list");
       const regionQ = $("filter-region").value.trim();
       const ageQ = $("filter-age").value;
+      const meetingQ = $("filter-meeting").value;
+      const blocked = getBlockedSet();
+      const seedPrefix = `${getTodayKey()}_${currentUser.uid}_`;
 
-      const filtered = allUsers.filter((u) => {
+      const candidates = allUsers.filter((u) => {
+        if (blocked.has(u.uid)) return false;
+        const conn = connectionsByPartner[u.uid];
+        if (conn && conn.status === "declined") return false;
         const matchRegion = !regionQ || (u.region || "").includes(regionQ);
         const matchAge = !ageQ || u.ageGroup === ageQ;
-        return matchRegion && matchAge;
-      }).slice(0, 5);
+        const matchMeeting = !meetingQ || u.meetingStyle === meetingQ;
+        return matchRegion && matchAge && matchMeeting;
+      });
 
-      if (filtered.length === 0) {
+      // 날짜 기반 고정 정렬 후 하루 최대 3명만 표시
+      candidates.sort((a, b) => dailyHash(seedPrefix + a.uid) - dailyHash(seedPrefix + b.uid));
+      const todayPicks = candidates.slice(0, 3);
+
+      if (todayPicks.length === 0) {
         listEl.innerHTML = `
           <div class="paper-card rounded-2xl p-6 text-center space-y-2">
             <p class="text-2xl">🍃</p>
-            <p class="text-sm font-medium text-[#2F3431]">아직 조건에 맞는 벗이 없습니다.</p>
-            <p class="text-xs text-[#7A807C]">아래 버튼을 눌러 테스트용 가상 벗 3명을 먼저 등록해 보세요.</p>
+            <p class="text-sm font-medium text-[#2F3431]">현재 조건에 맞는 추천 벗이 없습니다.</p>
+            <p class="text-xs text-[#7A807C]">검색 조건을 넓히거나 내일 새로운 추천을 기다려 보세요.</p>
           </div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map((u) => `
-        <article class="paper-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-start justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl sage-light flex items-center justify-center text-xl">${escapeHtml(u.avatar || "🌿")}</div>
-              <div>
-                <h3 class="text-sm font-semibold text-[#2F3431]">${escapeHtml(u.nickname)}</h3>
-                <p class="text-xs text-[#7A807C]">${escapeHtml(u.region)} · ${escapeHtml(u.ageGroup)} · ${escapeHtml(u.gender)}</p>
+      listEl.innerHTML = todayPicks.map((u) => {
+        const conn = connectionsByPartner[u.uid];
+        let actionHtml = `
+          <button data-uid="${escapeHtml(u.uid)}" class="btn-open-letter w-full py-2.5 rounded-xl border border-[#5A7665] sage-text text-xs font-medium hover:bg-[#5A7665] hover:text-white transition">
+            ✉️ 조용히 첫 인사 건네기
+          </button>`;
+
+        if (conn?.status === "pending" && conn.requesterUid === currentUser.uid) {
+          actionHtml = `
+            <button disabled class="w-full py-2.5 rounded-xl bg-[#EFEBE4] text-[#7A807C] text-xs font-medium cursor-default">
+              ⏳ 상대방의 인사 수락을 기다리는 중
+            </button>`;
+        } else if (conn?.status === "pending" && conn.receiverUid === currentUser.uid) {
+          actionHtml = `
+            <button data-go-letters="1" class="btn-go-letters w-full py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-medium">
+              💌 먼저 인사가 도착했어요 (쪽지함에서 확인)
+            </button>`;
+        } else if (conn?.status === "accepted") {
+          actionHtml = `
+            <button data-go-letters="1" class="btn-go-letters w-full py-2.5 rounded-xl sage-light sage-text text-xs font-medium">
+              🌿 연결된 벗 · 쪽지함에서 대화 이어가기
+            </button>`;
+        }
+
+        const pace = u.contactPace || "며칠에 한 번 편할 때";
+        const meeting = u.meetingStyle || "천천히 알아가며 정할게요";
+
+        return `
+          <article class="paper-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl sage-light flex items-center justify-center text-xl">${escapeHtml(u.avatar || "🌿")}</div>
+                <div>
+                  <h3 class="text-sm font-semibold text-[#2F3431]">${escapeHtml(u.nickname)}</h3>
+                  <p class="text-xs text-[#7A807C]">${escapeHtml(u.region)} · ${escapeHtml(u.ageGroup)} · ${escapeHtml(u.gender)}</p>
+                </div>
               </div>
+              <button data-uid="${escapeHtml(u.uid)}" class="btn-open-safety text-[11px] text-[#9A9F9B] hover:text-[#B85D53] px-1.5 py-1">차단·신고</button>
             </div>
-          </div>
-          <p class="text-xs text-[#454B47] leading-relaxed bg-[#FAF8F4] p-3 rounded-xl">${escapeHtml(u.bio)}</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${(u.interests || []).map((t) => `<span class="text-[11px] px-2.5 py-1 rounded-full sage-light sage-text">#${escapeHtml(t)}</span>`).join("")}
-          </div>
-          <button data-uid="${escapeHtml(u.uid)}" class="btn-open-letter w-full mt-1 py-2.5 rounded-xl border border-[#5A7665] sage-text text-xs font-medium hover:bg-[#5A7665] hover:text-white transition">
-            ✉️ 조용히 인사 건네기
-          </button>
-        </article>
-      `).join("");
+
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-[#F5F2EC] text-[#5A605C]">🕒 ${escapeHtml(pace)}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#F5F2EC] text-[#5A605C]">🤝 ${escapeHtml(meeting)}</span>
+            </div>
+
+            <p class="text-xs text-[#454B47] leading-relaxed bg-[#FAF8F4] p-3 rounded-xl">${escapeHtml(u.bio)}</p>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${(u.interests || []).map((t) => `<span class="text-[11px] px-2.5 py-1 rounded-full sage-light sage-text">#${escapeHtml(t)}</span>`).join("")}
+            </div>
+
+            <div class="pt-1">${actionHtml}</div>
+          </article>
+        `;
+      }).join("");
 
       listEl.querySelectorAll(".btn-open-letter").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = allUsers.find((u) => u.uid === btn.dataset.uid);
-          if (target) openLetterModal(target);
+          if (target) openLetterModal(target, true);
+        });
+      });
+
+      listEl.querySelectorAll(".btn-go-letters").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab("letters"));
+      });
+
+      listEl.querySelectorAll(".btn-open-safety").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = allUsers.find((u) => u.uid === btn.dataset.uid);
+          if (target) openSafetyModal(target);
         });
       });
     }
 
     $("filter-region").addEventListener("input", renderFriends);
     $("filter-age").addEventListener("change", renderFriends);
+    $("filter-meeting").addEventListener("change", renderFriends);
 
-    // 테스트용 가상 벗 3명 등록
-    $("btn-seed-friends").addEventListener("click", async () => {
-      const samples = [
-        {
-          uid: "sample_friend_1",
-          avatar: "📖",
-          nickname: "오후의서재",
-          gender: "남성",
-          ageGroup: "50대",
-          region: "울산 남구",
-          interests: ["독서", "산책", "심리·철학"],
-          bio: "사람 많은 모임보다는 조용히 산책하거나 책 한 권 읽는 주말을 좋아합니다. 가끔 인상 깊은 문장을 나눌 친구가 있으면 좋겠어요.",
-          isSample: true,
-          updatedAtMs: Date.now()
-        },
-        {
-          uid: "sample_friend_2",
-          avatar: "☕",
-          nickname: "바다와커피",
-          gender: "여성",
-          ageGroup: "40대",
-          region: "부산 해운대구",
-          interests: ["조용한 카페", "자연·여행", "영화·음악"],
-          bio: "혼자 바다 보며 걷는 걸 즐기는 내향인입니다. 급하게 답장하지 않아도 편하게 안부 주고받는 느린 인연을 찾고 있어요.",
-          isSample: true,
-          updatedAtMs: Date.now()
-        },
-        {
-          uid: "sample_friend_3",
-          avatar: "🪴",
-          nickname: "새벽수영인",
-          gender: "남성",
-          ageGroup: "60대 이상",
-          region: "울산 동구",
-          interests: ["운동·수영", "산책", "글쓰기"],
-          bio: "아침에 수영하고 흙길을 걸으며 하루를 시작합니다. 서로의 일상을 방해하지 않으면서 담백하게 대화할 벗을 기다립니다.",
-          isSample: true,
-          updatedAtMs: Date.now()
-        }
-      ];
-      try {
-        for (const s of samples) {
-          await setDoc(doc(db, "users", s.uid), s, { merge: true });
-        }
-        showToast("가상 벗 3명이 등록되었습니다.");
-        loadFriends();
-      } catch (err) {
-        showToast("등록 실패: " + err.code);
-      }
-    });
-
-    // 쪽지 모달 열기/닫기/전송
-    function openLetterModal(target) {
+    // 쪽지 모달
+    function openLetterModal(target, isFirstGreeting = false) {
       if (!myProfile) {
         showToast("먼저 내 소개 카드를 작성해 주세요.");
         switchTab("profile");
         return;
       }
       activeTarget = target;
+      $("modal-letter-subtitle").textContent = isFirstGreeting ? "조용히 첫 인사 건네기" : "느린 쪽지 쓰기";
       $("modal-target-name").textContent = `${target.avatar || "🌿"} ${target.nickname}님께`;
+      $("modal-first-hint").classList.toggle("hidden", !isFirstGreeting);
       $("input-letter-body").value = "";
       $("letter-modal").classList.remove("hidden");
     }
@@ -593,7 +758,36 @@
         showToast("쪽지 내용을 적어주세요.");
         return;
       }
+
+      const existingConn = connectionsByPartner[activeTarget.uid];
+      if (existingConn?.status === "pending" && existingConn.requesterUid === currentUser.uid) {
+        showToast("상대방이 첫 인사를 수락한 뒤 이어서 보낼 수 있어요.");
+        return;
+      }
+      if (existingConn?.status === "declined") {
+        showToast("연결이 종료된 상대입니다.");
+        return;
+      }
+
       try {
+        const now = Date.now();
+        // 첫 연결이 없으면 pending 상태로 생성
+        if (!existingConn) {
+          const connId = getConnId(currentUser.uid, activeTarget.uid);
+          await setDoc(doc(db, "connections", connId), {
+            participants: [currentUser.uid, activeTarget.uid],
+            requesterUid: currentUser.uid,
+            receiverUid: activeTarget.uid,
+            requesterName: myProfile.nickname,
+            requesterAvatar: myProfile.avatar || "🌿",
+            receiverName: activeTarget.nickname,
+            receiverAvatar: activeTarget.avatar || "🌿",
+            status: "pending",
+            createdAtMs: now,
+            updatedAtMs: now
+          });
+        }
+
         await addDoc(collection(db, "letters"), {
           fromUid: currentUser.uid,
           fromName: myProfile.nickname,
@@ -603,28 +797,68 @@
           toAvatar: activeTarget.avatar || "🌿",
           participants: [currentUser.uid, activeTarget.uid],
           body,
-          createdAtMs: Date.now()
+          createdAtMs: now
         });
+
         closeLetterModal();
-        showToast("쪽지를 조용히 전했습니다.");
+        showToast(existingConn ? "쪽지를 조용히 전했습니다." : "첫 인사를 보냈습니다. 수락을 기다려 주세요.");
+        await loadConnections();
         switchTab("letters");
       } catch (err) {
-        showToast("쪽지 전송 실패: " + err.code);
+        showToast("전송 실패: " + err.code);
       }
     });
 
-    // 느린 쪽지함 불러오기
+    // 느린 쪽지함 불러오기 (상대방별 묶음 + 수락/거절 처리)
     async function loadLetters() {
       const listEl = $("letters-list");
       listEl.innerHTML = `<p class="text-xs text-center text-[#8A8F8B] py-8">쪽지함을 열어보는 중입니다...</p>`;
       try {
+        await loadConnections();
         const q = query(collection(db, "letters"), where("participants", "array-contains", currentUser.uid));
         const snap = await getDocs(q);
-        const letters = [];
-        snap.forEach((d) => letters.push({ id: d.id, ...d.data() }));
-        letters.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const blocked = getBlockedSet();
 
-        if (letters.length === 0) {
+        const threads = {};
+        snap.forEach((d) => {
+          const l = { id: d.id, ...d.data() };
+          const isMine = l.fromUid === currentUser.uid;
+          const pUid = isMine ? l.toUid : l.fromUid;
+          if (blocked.has(pUid)) return;
+
+          if (!threads[pUid]) {
+            threads[pUid] = {
+              partnerUid: pUid,
+              partnerName: isMine ? l.toName : l.fromName,
+              partnerAvatar: (isMine ? l.toAvatar : l.fromAvatar) || "🌿",
+              messages: [],
+              latestMs: 0
+            };
+          }
+          threads[pUid].messages.push(l);
+          if ((l.createdAtMs || 0) > threads[pUid].latestMs) {
+            threads[pUid].latestMs = l.createdAtMs || 0;
+          }
+        });
+
+        const threadList = Object.values(threads).filter((th) => {
+          const conn = connectionsByPartner[th.partnerUid];
+          // 내가 거절한 대화는 숨김
+          if (conn?.status === "declined" && conn.receiverUid === currentUser.uid) return false;
+          return true;
+        });
+
+        // 받은 새 인사를 맨 위로, 그다음 최신순 정렬
+        threadList.sort((a, b) => {
+          const ca = connectionsByPartner[a.partnerUid];
+          const cb = connectionsByPartner[b.partnerUid];
+          const aIncoming = ca?.status === "pending" && ca.receiverUid === currentUser.uid ? 1 : 0;
+          const bIncoming = cb?.status === "pending" && cb.receiverUid === currentUser.uid ? 1 : 0;
+          if (aIncoming !== bIncoming) return bIncoming - aIncoming;
+          return b.latestMs - a.latestMs;
+        });
+
+        if (threadList.length === 0) {
           listEl.innerHTML = `
             <div class="paper-card rounded-2xl p-6 text-center space-y-2">
               <p class="text-2xl">✉️</p>
@@ -634,41 +868,93 @@
           return;
         }
 
-        listEl.innerHTML = letters.map((l) => {
-          const isMine = l.fromUid === currentUser.uid;
-          const dateStr = new Date(l.createdAtMs || Date.now()).toLocaleString("ko-KR", {
-            month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
-          });
-          const partnerUid = isMine ? l.toUid : l.fromUid;
-          const partnerName = isMine ? l.toName : l.fromName;
-          const partnerAvatar = isMine ? l.toAvatar : l.fromAvatar;
+        listEl.innerHTML = threadList.map((th) => {
+          th.messages.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+          const conn = connectionsByPartner[th.partnerUid];
+          const isIncomingPending = conn?.status === "pending" && conn.receiverUid === currentUser.uid;
+          const isOutgoingPending = conn?.status === "pending" && conn.requesterUid === currentUser.uid;
+          const isDeclined = conn?.status === "declined";
+
+          let statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-full sage-light sage-text">연결된 벗</span>`;
+          if (isIncomingPending) statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">새 인사 도착</span>`;
+          else if (isOutgoingPending) statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#EFEBE4] text-[#6E7470]">수락 대기 중</span>`;
+          else if (isDeclined) statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#EFEBE4] text-[#8A8F8B]">연결 종료</span>`;
+
+          const msgsHtml = th.messages.slice(-4).map((m) => {
+            const mine = m.fromUid === currentUser.uid;
+            const dateStr = new Date(m.createdAtMs || Date.now()).toLocaleString("ko-KR", {
+              month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+            });
+            return `
+              <div class="${mine ? "bg-[#EBF0EC]/70 ml-4" : "bg-[#FAF8F4] mr-4"} p-3 rounded-xl space-y-1">
+                <div class="flex items-center justify-between text-[10px] text-[#7A807C]">
+                  <span class="font-medium">${mine ? "내가 보낸 쪽지" : escapeHtml(th.partnerName) + "님의 쪽지"}</span>
+                  <span>${escapeHtml(dateStr)}</span>
+                </div>
+                <p class="text-xs text-[#383E3A] leading-relaxed whitespace-pre-wrap">${escapeHtml(m.body)}</p>
+              </div>`;
+          }).join("");
+
+          let footerHtml = "";
+          if (isIncomingPending) {
+            footerHtml = `
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button data-conn-id="${escapeHtml(conn.id)}" class="btn-decline py-2 rounded-xl text-xs text-[#616864] bg-[#EFEBE4]">정중히 거절</button>
+                <button data-conn-id="${escapeHtml(conn.id)}" class="btn-accept py-2 rounded-xl text-xs font-medium text-white sage-bg">인사 받기 (수락)</button>
+              </div>`;
+          } else if (isOutgoingPending) {
+            footerHtml = `<p class="text-[11px] text-[#7A807C] text-center py-1">상대방이 인사를 수락하면 대화를 이어갈 수 있습니다.</p>`;
+          } else if (isDeclined) {
+            footerHtml = `<p class="text-[11px] text-[#8A8F8B] text-center py-1">상대방과 인연이 닿지 않았습니다.</p>`;
+          } else {
+            footerHtml = `
+              <div class="flex justify-end pt-1">
+                <button data-puid="${escapeHtml(th.partnerUid)}" data-pname="${escapeHtml(th.partnerName)}" data-pavatar="${escapeHtml(th.partnerAvatar)}" class="btn-reply px-3.5 py-2 rounded-xl text-xs font-medium sage-bg text-white">
+                  답장 쓰기
+                </button>
+              </div>`;
+          }
 
           return `
-            <article class="paper-card rounded-2xl p-4 space-y-2.5">
+            <article class="paper-card rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="text-base">${escapeHtml(partnerAvatar || "🌿")}</span>
-                  <span class="text-xs font-semibold text-[#2F3431]">${isMine ? "보낸 쪽지 → " : "받은 쪽지 ← "}${escapeHtml(partnerName)}</span>
+                  <span class="text-lg">${escapeHtml(th.partnerAvatar)}</span>
+                  <span class="text-sm font-semibold text-[#2F3431]">${escapeHtml(th.partnerName)}</span>
+                  ${statusBadge}
                 </div>
-                <span class="text-[11px] text-[#8A8F8B]">${escapeHtml(dateStr)}</span>
+                <button data-puid="${escapeHtml(th.partnerUid)}" data-pname="${escapeHtml(th.partnerName)}" data-pavatar="${escapeHtml(th.partnerAvatar)}" class="btn-safety-thread text-[11px] text-[#9A9F9B] hover:text-[#B85D53]">차단·신고</button>
               </div>
-              <p class="text-xs text-[#454B47] leading-relaxed whitespace-pre-wrap bg-[#FAF8F4] p-3 rounded-xl">${escapeHtml(l.body)}</p>
-              <div class="flex justify-end">
-                <button data-puid="${escapeHtml(partnerUid)}" data-pname="${escapeHtml(partnerName)}" data-pavatar="${escapeHtml(partnerAvatar || "🌿")}" class="btn-reply text-[11px] sage-text hover:underline">
-                  답장 / 추가 쪽지 쓰기
-                </button>
-              </div>
-            </article>
-          `;
+              <div class="space-y-2">${msgsHtml}</div>
+              ${footerHtml}
+            </article>`;
         }).join("");
+
+        listEl.querySelectorAll(".btn-accept").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await updateDoc(doc(db, "connections", btn.dataset.connId), { status: "accepted", updatedAtMs: Date.now() });
+            showToast("인사를 수락했습니다. 이제 편하게 답장해 보세요.");
+            loadLetters();
+          });
+        });
+
+        listEl.querySelectorAll(".btn-decline").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await updateDoc(doc(db, "connections", btn.dataset.connId), { status: "declined", updatedAtMs: Date.now() });
+            showToast("인사를 조용히 거절했습니다.");
+            loadLetters();
+          });
+        });
 
         listEl.querySelectorAll(".btn-reply").forEach((btn) => {
           btn.addEventListener("click", () => {
-            openLetterModal({
-              uid: btn.dataset.puid,
-              nickname: btn.dataset.pname,
-              avatar: btn.dataset.pavatar
-            });
+            openLetterModal({ uid: btn.dataset.puid, nickname: btn.dataset.pname, avatar: btn.dataset.pavatar }, false);
+          });
+        });
+
+        listEl.querySelectorAll(".btn-safety-thread").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openSafetyModal({ uid: btn.dataset.puid, nickname: btn.dataset.pname, avatar: btn.dataset.pavatar });
           });
         });
       } catch (err) {
@@ -677,6 +963,90 @@
     }
 
     $("btn-refresh-letters").addEventListener("click", loadLetters);
+
+    // 차단 & 신고 모달
+    function openSafetyModal(target) {
+      safetyTarget = target;
+      $("safety-target-name").textContent = `${target.avatar || "🌿"} ${target.nickname}님`;
+      $("safety-detail").value = "";
+      $("safety-modal").classList.remove("hidden");
+    }
+
+    function closeSafetyModal() {
+      $("safety-modal").classList.add("hidden");
+      safetyTarget = null;
+    }
+
+    $("btn-close-safety").addEventListener("click", closeSafetyModal);
+
+    async function addBlock(targetUid) {
+      const next = Array.from(new Set([...(myProfile?.blockedUids || []), targetUid]));
+      await setDoc(doc(db, "users", currentUser.uid), { blockedUids: next, updatedAtMs: Date.now() }, { merge: true });
+      if (myProfile) myProfile.blockedUids = next;
+    }
+
+    $("btn-only-block").addEventListener("click", async () => {
+      if (!safetyTarget || !currentUser) return;
+      try {
+        await addBlock(safetyTarget.uid);
+        closeSafetyModal();
+        showToast("차단되었습니다. 내 카드 탭에서 언제든 해제할 수 있어요.");
+        loadExploreData();
+        loadLetters();
+      } catch (err) {
+        showToast("차단 처리 실패: " + err.code);
+      }
+    });
+
+    $("btn-report-block").addEventListener("click", async () => {
+      if (!safetyTarget || !currentUser) return;
+      try {
+        await addDoc(collection(db, "reports"), {
+          reporterUid: currentUser.uid,
+          targetUid: safetyTarget.uid,
+          targetName: safetyTarget.nickname || "",
+          reason: $("safety-reason").value,
+          detail: $("safety-detail").value.trim(),
+          createdAtMs: Date.now()
+        });
+        await addBlock(safetyTarget.uid);
+        closeSafetyModal();
+        showToast("신고가 접수되었으며 상대방이 차단되었습니다.");
+        loadExploreData();
+        loadLetters();
+      } catch (err) {
+        showToast("신고 처리 실패: " + err.code);
+      }
+    });
+
+    // 차단한 사용자 관리 (내 카드 탭)
+    function renderBlockedList() {
+      const list = myProfile?.blockedUids || [];
+      $("blocked-count").textContent = `${list.length}명`;
+      const container = $("blocked-list");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#8A8F8B]">차단한 사용자가 없습니다.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((uid) => {
+        const name = userMap[uid]?.nickname || "차단된 사용자";
+        return `
+          <div class="flex items-center justify-between bg-[#FAF8F4] px-3 py-2 rounded-xl">
+            <span class="text-xs text-[#454B47]">${escapeHtml(name)}</span>
+            <button data-uid="${escapeHtml(uid)}" class="btn-unblock text-[11px] sage-text hover:underline">차단 해제</button>
+          </div>`;
+      }).join("");
+
+      container.querySelectorAll(".btn-unblock").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const next = (myProfile?.blockedUids || []).filter((id) => id !== btn.dataset.uid);
+          await setDoc(doc(db, "users", currentUser.uid), { blockedUids: next, updatedAtMs: Date.now() }, { merge: true });
+          myProfile.blockedUids = next;
+          showToast("차단이 해제되었습니다.");
+          renderBlockedList();
+        });
+      });
+    }
   </script>
 </body>
 </html>
