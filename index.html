@@ -77,9 +77,12 @@
     <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#2F3431] text-white text-xs px-4 py-2.5 rounded-full shadow-lg text-center max-w-[90%]"></div>
 
     <!-- 1. 로그인 화면 -->
-    <main id="screen-login" class="flex-1 flex flex-col justify-between p-7">
-      <div class="mt-8">
-        <div class="w-12 h-12 rounded-2xl sage-light flex items-center justify-center text-2xl mb-6">🌿</div>
+    <main id="screen-login" class="flex-1 flex flex-col justify-between p-6">
+      <div class="mt-4">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-2xl sage-light flex items-center justify-center text-2xl shrink-0">🌿</div>
+          <span class="inline-block text-[11px] px-2.5 py-1 rounded-full sage-light sage-text font-medium">전 연령 누구나 무료 · 광고·결제 없음</span>
+        </div>
         <h1 class="font-serif-kr text-3xl font-semibold text-[#2F3431] leading-snug mb-3">
           잔잔한 벗
         </h1>
@@ -89,32 +92,83 @@
           편지처럼 천천히 알아가는 공간입니다.
         </p>
 
-        <div class="mt-8 space-y-3">
-          <div class="paper-card rounded-2xl p-4 flex items-start gap-3">
-            <span class="text-lg">📖</span>
+        <div class="mt-6 space-y-2.5">
+          <div class="paper-card rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="text-base mt-0.5">📖</span>
             <div>
               <p class="text-xs font-semibold text-[#2F3431]">외모 대신 생각과 일상으로</p>
               <p class="text-xs text-[#7A807C] mt-0.5">사진 등록 없이 관심사·연락 주기·소개글로 만납니다.</p>
             </div>
           </div>
-          <div class="paper-card rounded-2xl p-4 flex items-start gap-3">
-            <span class="text-lg">🛡️</span>
+          <div class="paper-card rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="text-base mt-0.5">🛡️</span>
             <div>
               <p class="text-xs font-semibold text-[#2F3431]">첫 인사 수락제와 안심 차단</p>
               <p class="text-xs text-[#7A807C] mt-0.5">서로 인사를 수락해야 대화가 이어지며 언제든 차단할 수 있어요.</p>
             </div>
           </div>
-          <div class="paper-card rounded-2xl p-4 flex items-start gap-3">
-            <span class="text-lg">✉️</span>
+          <div class="paper-card rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="text-base mt-0.5">✉️</span>
             <div>
               <p class="text-xs font-semibold text-[#2F3431]">하루 3명, 읽음 표시 없는 느린 쪽지</p>
               <p class="text-xs text-[#7A807C] mt-0.5">접속 여부나 '1' 표시 없이 편할 때 답장하세요.</p>
             </div>
           </div>
         </div>
+
+        <!-- 익명 예시 카드 미리보기 -->
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <p class="text-[11px] font-semibold text-[#4E6858]">미리 보는 소개 카드와 쪽지</p>
+            <span class="text-[10px] text-[#8A8F8B]">실제 회원이 아닌 예시 화면</span>
+          </div>
+
+          <div class="bg-white border border-dashed border-[#D3CBC0] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl sage-light flex items-center justify-center text-lg shrink-0">📖</div>
+                <div>
+                  <p class="text-sm font-semibold text-[#2F3431]">느린산책</p>
+                  <p class="text-[11px] text-[#7A807C]">지역 비공개(예: 마포구) · 30대</p>
+                </div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F5F2EC] text-[#6E7470] shrink-0">예시</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[10px]">
+              <span class="px-2 py-1 rounded-lg bg-[#F5F2EC] text-[#5A605C]">🕒 며칠에 한 번 편할 때</span>
+              <span class="px-2 py-1 rounded-lg bg-[#F5F2EC] text-[#5A605C]">🤝 천천히 알아가며 정할게요</span>
+            </div>
+
+            <p class="text-xs text-[#454B47] leading-relaxed bg-[#FAF8F4] p-3 rounded-xl">
+              퇴근 후 조용한 공원을 걷거나 에세이 읽는 걸 좋아합니다. 시끄러운 모임보다 비슷한 결의 분과 천천히 이야기 나누고 싶어요.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full sage-light sage-text">#독서</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full sage-light sage-text">#산책</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full sage-light sage-text">#조용한 카페</span>
+            </div>
+
+            <div class="pt-2 border-t border-[#F0EAE1] space-y-2">
+              <div class="bg-[#FAF8F4] p-2.5 rounded-xl space-y-0.5">
+                <p class="text-[10px] font-medium text-[#7A807C]">첫 인사 예시</p>
+                <p class="text-[11px] text-[#383E3A] leading-relaxed">"안녕하세요, 저도 퇴근 후 산책하며 생각 정리하는 걸 좋아해서 인사 남깁니다."</p>
+              </div>
+              <div class="bg-[#EBF0EC]/70 ml-4 p-2.5 rounded-xl space-y-0.5">
+                <p class="text-[10px] font-medium text-[#4E6858]">느린 답장 예시 · 읽음 표시 없음</p>
+                <p class="text-[11px] text-[#383E3A] leading-relaxed">"반갑습니다! 주말에 천천히 답장드릴게요. 요즘 읽으시는 책이 있으신가요?"</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="pb-6 pt-6 space-y-3">
+      <div class="pb-6 pt-5 space-y-3">
+        <p class="text-[11px] text-[#6E7470] bg-[#F5F2EC] border border-[#E5DFD5] rounded-xl px-3.5 py-2.5 leading-relaxed">
+          현재 소규모 초기 테스트 기간이라 지역·조건에 따라 오늘의 추천이 잠시 비어 있을 수 있습니다. 소개 카드를 남겨두시면 새로 합류하는 벗들에게 먼저 소개됩니다.
+        </p>
+
         <button id="btn-google-login" class="w-full sage-bg text-white font-medium text-sm py-3.5 rounded-2xl shadow-sm transition flex items-center justify-center gap-2.5">
           <svg class="w-4 h-4 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
@@ -124,6 +178,11 @@
           </svg>
           구글 계정으로 조용히 시작하기
         </button>
+
+        <p class="text-[11px] text-[#6E7470] text-center">
+          전 연령 누구나 무료 · 유료 결제나 광고 없이 운영됩니다.
+        </p>
+
         <p id="login-error" class="hidden text-xs text-red-600 text-center leading-relaxed"></p>
         <div class="text-center pt-1">
           <button id="btn-login-inquiry" class="text-[11px] text-[#8A8F8B] hover:text-[#4E6858] underline underline-offset-4">
@@ -202,7 +261,7 @@
               <span class="text-base">🌙</span>
               <div>
                 <p class="text-xs font-semibold text-[#2F3431]">2. 하루 최대 3명, 자정마다 갱신</p>
-                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">수많은 프로필을 넘기는 피로감 없이 하루에 최대 3명의 카드만 차분히 소개합니다.</p>
+                <p class="text-[11px] text-[#6E7470] mt-0.5 leading-relaxed">수많은 프로필을 넘기는 피로감 없이 하루에 최대 3명의 카드만 차분히 소개합니다. 소규모 테스트 기간에는 추천이 잠시 비어 있을 수 있습니다.</p>
               </div>
             </div>
             <div class="flex items-start gap-3 bg-[#FAF8F4] p-3 rounded-xl">
@@ -942,12 +1001,40 @@
       const todayPicks = candidates.slice(0, 3);
 
       if (todayPicks.length === 0) {
+        const hasFilter = Boolean(regionQ || ageQ || meetingQ);
         listEl.innerHTML = `
-          <div class="paper-card rounded-2xl p-6 text-center space-y-2">
+          <div class="paper-card rounded-2xl p-6 text-center space-y-3">
             <p class="text-2xl">🍃</p>
-            <p class="text-sm font-medium text-[#2F3431]">현재 조건에 맞는 추천 벗이 없습니다.</p>
-            <p class="text-xs text-[#7A807C]">검색 조건을 넓히거나 새로운 벗이 들어올 때까지 조금만 기다려 주세요.</p>
+            <div class="space-y-1.5">
+              <p class="text-sm font-medium text-[#2F3431]">
+                ${hasFilter ? "현재 조건에 맞는 추천 벗이 없습니다." : "오늘 소개해 드릴 추천 벗이 잠시 비어 있어요."}
+              </p>
+              <p class="text-xs text-[#7A807C] leading-relaxed">
+                ${hasFilter
+                  ? "지역·연령·관계 방향 조건을 비워두면 더 많은 분을 볼 수 있고, 내 소개 카드를 작성해 두시면 새로운 벗이 합류했을 때 첫 인사가 도착합니다."
+                  : "소규모 초기 테스트 기간이라 아직 가입자가 많지 않습니다. 내 소개 카드를 남겨두시면 새로 합류하는 벗들에게 먼저 소개되며, 자정마다 추천 목록이 갱신됩니다."}
+              </p>
+            </div>
+            <div class="flex justify-center gap-2 pt-1">
+              ${hasFilter
+                ? `<button type="button" id="btn-reset-filters" class="px-3.5 py-2 rounded-xl border border-[#5A7665] sage-text text-xs font-medium hover:bg-[#EBF0EC] transition">조건 비우고 다시 보기</button>`
+                : ""}
+              <button type="button" id="btn-empty-go-profile" class="px-3.5 py-2 rounded-xl bg-[#EFEBE4] text-[#454B47] text-xs font-medium hover:bg-[#E5DFD5] transition">내 소개 카드 확인</button>
+            </div>
           </div>`;
+        const resetBtn = $("btn-reset-filters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            $("filter-region").value = "";
+            $("filter-age").value = "";
+            $("filter-meeting").value = "";
+            renderFriends();
+          });
+        }
+        const profileBtn = $("btn-empty-go-profile");
+        if (profileBtn) {
+          profileBtn.addEventListener("click", () => switchTab("profile"));
+        }
         return;
       }
 
