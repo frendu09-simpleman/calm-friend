@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>잔잔한 벗 - 내향인을 위한 느린 친구 찾기</title>
+  <title>잔잔한 벗 - 내향인을 위한 느린 친구 찾기</title>
+<!-- 여기에 추가하려던 메타 태그 한 줄을 붙여넣어 주세요 -->
+<meta name="theme-color" content="#5A7665" />
   <meta name="theme-color" content="#5A7665" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -184,10 +187,14 @@
         </p>
 
         <p id="login-error" class="hidden text-xs text-red-600 text-center leading-relaxed"></p>
-        <div class="text-center pt-1">
-          <button id="btn-login-inquiry" class="text-[11px] text-[#8A8F8B] hover:text-[#4E6858] underline underline-offset-4">
+        <div class="text-center pt-1 flex items-center justify-center gap-3 text-[11px] text-[#8A8F8B]">
+          <button id="btn-login-inquiry" class="hover:text-[#4E6858] underline underline-offset-4">
             개발자에게 문의하기
           </button>
+          <span aria-hidden="true">·</span>
+          <a href="./privacy.html" class="hover:text-[#4E6858] underline underline-offset-4">
+            개인정보처리방침
+          </a>
         </div>
       </div>
     </main>
