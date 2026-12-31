@@ -1,18 +1,40 @@
 {
+  "id": "/calm-friend/",
   "name": "잔잔한 벗 - 내향인을 위한 느린 친구 찾기",
   "short_name": "잔잔한 벗",
   "description": "시끄러운 모임과 즉답의 부담 없이 결이 맞는 친구를 천천히 찾는 공간",
+  "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#FAF8F4",
   "theme_color": "#5A7665",
+  "categories": ["social", "lifestyle"],
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
